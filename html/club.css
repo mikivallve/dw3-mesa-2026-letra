@@ -1,0 +1,286 @@
+/* club.css - maqueta entregada por la agencia de diseño */
+
+/* ==========================================================
+   Estilos generales de la maqueta
+   ========================================================== */
+:root {
+    --vino: #6b1f2e;
+    --vino-oscuro: #3d1119;
+    --dorado: #a8823a;
+    --verde: #4a5d23;
+    --papel: #faf6ef;
+    --crema: #f1e8da;
+    --tinta: #221a17;
+    --blanco: #ffffff;
+    --titulos: "Cormorant Garamond", Georgia, serif;
+    --sombra: 0 30px 60px -30px rgba(34, 26, 23, 0.45);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--tinta);
+    background: var(--blanco);
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    color: var(--verde);
+}
+
+img { max-width: 100%; }
+
+.contenedor {
+    width: min(100% - 2rem, 1100px);
+    margin-inline: auto;
+}
+
+.sitio-header { background: var(--verde); }
+.sitio-header .contenedor { display: flex; justify-content: space-between; align-items: center; padding-block: 1.2rem; }
+.marca-nombre { font-family: Georgia, serif; font-size: 1.6rem; color: var(--crema); text-decoration: none; }
+.menu-principal ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+.menu-principal a { color: var(--crema); text-decoration: none; }
+
+.sitio-footer { background: var(--tinta); color: var(--crema); padding-block: 2rem; }
+
+/* ==========================================================
+   Página Club
+   ========================================================== */
+.club {
+    overflow: hidden;
+    padding-bottom: 2rem;
+}
+
+/* WordPress envuelve el contenido de algunos grupos en un div propio:
+   que no cuente para la grilla. En la maqueta no hace nada. */
+.club .wp-block-group__inner-container { display: contents; }
+
+.club figure { margin: 0; }
+
+.club h1,
+.club h2,
+.club h3 {
+    font-family: var(--titulos);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--vino-oscuro);
+}
+
+.club h2 { margin: 0 0 3rem; font-size: clamp(2.4rem, 4.5vw, 3.4rem); }
+
+/* Rótulo: mayúsculas espaciadas con una línea adelante */
+.club .club-rotulo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0 0 0.6rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--dorado);
+}
+
+.club .club-rotulo::before {
+    content: "";
+    width: 2.5rem;
+    height: 1px;
+    background: currentColor;
+}
+
+/* Botón: el enlace de adentro, sin el fondo ni las puntas redondeadas por defecto */
+.club .club-boton a {
+    display: inline-block;
+    padding: 0.9rem 2rem;
+    border: 1px solid var(--dorado);
+    border-radius: 0;
+    background: transparent;
+    color: var(--blanco);
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.club .club-boton a:hover { background: var(--dorado); }
+
+/* Secciones */
+.club-seccion {
+    width: min(100% - 2.5rem, 1180px);
+    margin: 4rem auto 4rem;
+}
+
+/* Planes: foto vertical con un plano corrido atrás, rótulo vertical y precio */
+.club-planes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 4rem 3.5rem;
+}
+
+.club-foto {
+    position: relative;
+    isolation: isolate;
+    margin: 0 0 3rem 2.5rem;
+}
+
+.club-foto::before {
+    content: "";
+    position: absolute;
+    inset: 1.5rem -1.5rem -1.5rem 1.5rem;
+    z-index: -1;
+    background: var(--crema);
+    transition: inset 0.4s ease;
+}
+
+.club-plan:hover .club-foto::before { inset: 2.2rem -2.2rem -2.2rem 2.2rem; }
+
+.club .club-foto figure { margin: 0; }
+
+.club .club-foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.club .club-frecuencia {
+    position: absolute;
+    top: 0;
+    left: -2.3rem;
+    margin: 0;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--dorado);
+}
+
+/* Precio: la primera línea ("Por mes") chica; después de un salto de línea, el monto */
+.club .club-precio {
+    position: absolute;
+    left: -1.5rem;
+    bottom: -1.5rem;
+    margin: 0;
+    padding: 0.8rem 1.2rem;
+    background: var(--tinta);
+    color: var(--blanco);
+    font-family: var(--titulos);
+    font-size: 1.6rem;
+    line-height: 1.2;
+    box-shadow: var(--sombra);
+}
+
+.club .club-precio::first-line {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--dorado);
+}
+
+.club-plan h3 { margin: 0 0 0.5rem 2.5rem; font-size: 2rem; }
+.club-plan h3 + p { margin: 0 0 0 2.5rem; }
+
+/* Cómo funciona: pasos numerados con una línea arriba */
+.club .club-pasos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: paso;
+}
+
+.club-pasos li {
+    counter-increment: paso;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(34, 26, 23, 0.15);
+}
+
+.club-pasos li::before {
+    content: counter(paso, decimal-leading-zero);
+    display: block;
+    font-family: var(--titulos);
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--dorado);
+}
+
+.club-pasos strong {
+    display: block;
+    margin: 0.8rem 0 0.4rem;
+    font-family: var(--titulos);
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--vino-oscuro);
+}
+
+/* Envíos: panel oscuro con la caja que se sale */
+.club-envios {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: center;
+}
+
+.club-envios-panel {
+    grid-column: 4 / 13;
+    grid-row: 1;
+    padding: clamp(2rem, 5vw, 4.5rem);
+    padding-left: 28%;
+    background: var(--vino-oscuro);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.club-envios-panel h2 { color: var(--blanco); margin-bottom: 2rem; }
+
+.club-envios table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.club-envios td {
+    padding: 1rem 0;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: left;
+    font-weight: 400;
+}
+
+.club-envios td:last-child { text-align: right; color: var(--blanco); }
+
+.club .club-envios-caja {
+    grid-column: 2 / 6;
+    grid-row: 1;
+    margin: -4rem 0;
+    filter: drop-shadow(0 30px 25px rgba(0, 0, 0, 0.35));
+}
+
+.club .club-envios-caja img { display: block; width: 100%; height: auto; }
+
+/* Sumate: franja con el borde de arriba irregular */
+.club-sumate {
+    padding: 8rem 1.5rem 6rem;
+    background: var(--verde);
+    color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    clip-path: polygon(0% 2.10rem, 2.5% 2.21rem, 5% 2.10rem, 7.5% 2.58rem, 10% 0.78rem, 12.5% 0.68rem, 15% 1.38rem, 17.5% 1.02rem, 20% 2.63rem, 22.5% 2.65rem, 25% 1.43rem, 27.5% 1.74rem, 30% 0.53rem, 32.5% 0.62rem, 35% 2.22rem, 37.5% 1.84rem, 40% 2.53rem, 42.5% 2.36rem, 45% 0.57rem, 47.5% 1.11rem, 50% 1.00rem, 52.5% 1.15rem, 55% 2.92rem, 57.5% 2.18rem, 60% 1.74rem, 62.5% 1.72rem, 65% 0.17rem, 67.5% 1.09rem, 70% 1.99rem, 72.5% 1.75rem, 75% 2.93rem, 77.5% 1.90rem, 80% 0.72rem, 82.5% 1.31rem, 85% 0.58rem, 87.5% 1.57rem, 90% 2.86rem, 92.5% 1.88rem, 95% 2.17rem, 97.5% 1.37rem, 100% 0.14rem, 100% 100%, 0 100%);
+}
+
+.club .club-sumate .club-rotulo { justify-content: center; margin: 0 auto 0.6rem; }
+.club .club-sumate .club-rotulo::before { display: none; }
+.club-sumate h2 { margin-bottom: 1rem; color: var(--blanco); }
+.club-sumate p { max-width: 520px; margin: 0 auto 2rem; }
+.club-sumate .wp-block-buttons { justify-content: center; }
+
+/* Pantallas chicas */
+@media (max-width: 800px) {
+    .club-envios { display: block; }
+    .club-envios-panel { padding-left: clamp(2rem, 5vw, 4.5rem); }
+    .club .club-envios-caja { width: 40%; margin: -3rem auto 0; }
+}
